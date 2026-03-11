@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Personal Finance Analyzer</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+background:#121212;
+color:white;
+font-family:Arial;
+padding:40px;
+}
+
+h1{
+color:#00e5ff;
+}
+
+input{
+padding:8px;
+margin:5px;
+}
+
+button{
+background:#00e5ff;
+border:none;
+padding:8px 15px;
+cursor:pointer;
+color:black;
+}
+
+table{
+margin-top:20px;
+border-collapse:collapse;
+width:60%;
+}
+
+td,th{
+border:1px solid #555;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#1f1f1f;
+}
+
+.warning{
+color:red;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>💰 Personal Finance Analyzer</h1>
+
+<h2>Set Monthly Budget</h2>
+
+<form method="POST">
+<input type="number" name="budget" placeholder="Enter Monthly Budget" required>
+<button type="submit">Set Budget</button>
+</form>
+
+<h3>Monthly Budget: ₹{{ budget }}</h3>
+
+<h3>Total Spending: ₹{{ total }}</h3>
+
+<h3>Remaining Budget: ₹{{ remaining }}</h3>
+
+<p class="warning">{{ warning }}</p>
+
+<h3>Highest Spending Category: {{ highest }}</h3>
+
+<hr>
+
+<h2>Add Expense</h2>
+
+<form method="POST">
+
+Category:
+<input type="text" name="category" required>
+
+Amount:
+<input type="number" name="amount" required>
+
+<button type="submit">Add Expense</button>
+
+</form>
+
+<h2>All Expenses</h2>
+
+<table>
+
+<tr>
+<th>Category</th>
+<th>Amount</th>
+</tr>
+
+{% for e in expenses %}
+
+<tr>
+<td>{{ e.category }}</td>
+<td>₹{{ e.amount }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h2>Spending Chart</h2>
+
+<canvas id="chart"></canvas>
+
+<script>
+
+const categories = {{ categories | tojson }};
+const amounts = {{ amounts | tojson }};
+
+const ctx = document.getElementById('chart');
+
+new Chart(ctx, {
+
+type: 'bar',
+
+data: {
+labels: categories,
+datasets: [{
+label: 'Expenses',
+data: amounts,
+backgroundColor: '#00e5ff'
+}]
+},
+
+options:{
+plugins:{
+legend:{
+labels:{color:'white'}
+}
+},
+scales:{
+x:{ticks:{color:'white'}},
+y:{ticks:{color:'white'}}
+}
+}
+
+});
+
+</script>
+
+</body>
+</html>
